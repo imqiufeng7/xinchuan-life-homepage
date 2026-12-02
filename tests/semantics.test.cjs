@@ -29,7 +29,8 @@ test('有唯一的 <main> 地標，且第一個可聚焦元素是跳到主要內
   await page.keyboard.press('Tab');
   const first = await page.evaluate(() => ({
     href: document.activeElement.getAttribute('href'),
-    visible: document.activeElement.getBoundingClientRect().width > 1,
+    // 必須真的移入可視範圍（平時 top:-100px 移出畫面）
+    visible: (() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 1; })(),
   }));
   const mainId = await page.$eval('main', (m) => m.id);
   assert.equal(first.href, '#' + mainId);

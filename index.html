@@ -13,7 +13,8 @@
 <meta name="theme-color" content="#FAF8F1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Ccircle cx='20' cy='20' r='18' stroke='%238FA083' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='12' stroke='%23C29A5B' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%233B4A38'/%3E%3C/svg%3E">
 <script>
-  // 支援 IntersectionObserver 時才啟用淡入效果，避免內容在舊瀏覽器或無 JS 時被永久隱藏
+  // js：供手機選單等需要 JS 的樣式判斷；js-reveal：支援 IntersectionObserver 時才啟用淡入，
+  // 避免內容在舊瀏覽器或無 JS 時被永久隱藏
   document.documentElement.classList.add('js');
   if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');
 </script>
