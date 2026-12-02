@@ -6,6 +6,7 @@
 <title>薪傳生命有限公司｜薪火相傳，溫柔陪伴生命的每一段旅程</title>
 <script>
   // 支援 IntersectionObserver 時才啟用淡入效果，避免內容在舊瀏覽器或無 JS 時被永久隱藏
+  document.documentElement.classList.add('js');
   if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,7 +105,15 @@
     width:7px; height:7px; border-radius:50%; background:#9FD98C; flex-shrink:0;
     box-shadow:0 0 0 3px rgba(159,217,140,0.25);
   }
-  .nav-toggle{display:none;}
+  .nav-toggle{
+    display:none; align-items:center; justify-content:center;
+    width:44px; height:44px; flex-shrink:0; border:1px solid var(--line); border-radius:12px;
+    background:transparent; color:var(--forest); cursor:pointer;
+  }
+  .nav-toggle svg{width:22px; height:22px;}
+  .nav-toggle .icon-close{display:none;}
+  .nav-toggle[aria-expanded="true"] .icon-open{display:none;}
+  .nav-toggle[aria-expanded="true"] .icon-close{display:block;}
 
   /* ---------- HERO ---------- */
   .hero{
@@ -263,6 +272,9 @@
 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:960px){
+    .nav-inner{padding:18px 24px;}
+    .nav-links{gap:18px;}
+    .nav-links a{white-space:nowrap;}
     .about-grid{grid-template-columns:1fr; gap:56px;}
     .services-grid{grid-template-columns:repeat(2,1fr);}
     .timeline-steps{grid-template-columns:repeat(2,1fr); row-gap:36px;}
@@ -271,7 +283,22 @@
     .ring-deco.r1{width:440px; opacity:0.6;}
   }
   @media (max-width:680px){
-    .nav-links{display:none;}
+    .nav-inner{padding:12px 20px; gap:10px; flex-wrap:wrap;}
+    .hotline-btn{padding:9px 14px; font-size:12.5px; margin-left:auto;}
+    /* 無 JS 時：連結改為頁首下方換行排列，仍可瀏覽 */
+    .nav-links{order:3; width:100%; flex-wrap:wrap; gap:6px 20px;}
+    /* 有 JS 時：收合成下拉選單，由按鈕控制 */
+    .js .nav-toggle{display:inline-flex;}
+    .js .nav-links{
+      display:none; position:absolute; top:100%; left:0; right:0; order:0;
+      flex-direction:column; align-items:stretch; gap:0;
+      background:var(--mist); border-bottom:1px solid var(--line);
+      padding:4px 20px 12px; box-shadow:0 16px 24px -20px rgba(59,74,56,0.5);
+    }
+    .js .nav-links.open{display:flex;}
+    .js .nav-links a{padding:12px 0; font-size:16px; border-bottom:1px solid var(--line);}
+    .js .nav-links a:last-child{border-bottom:0;}
+    .js .nav-links a::after{display:none;}
     .wrap{padding:0 22px;}
     section{padding:80px 0;}
     .services-grid{grid-template-columns:1fr;}
@@ -291,7 +318,7 @@
       <svg class="ring" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#8FA083" stroke-width="1.4"/><circle cx="20" cy="20" r="12" stroke="#C29A5B" stroke-width="1.4"/><circle cx="20" cy="20" r="5" fill="#3B4A38"/></svg>
       薪傳生命
     </div>
-    <nav class="nav-links">
+    <nav class="nav-links" id="primaryNav" aria-label="主選單">
       <a href="#services">服務項目</a>
       <a href="#process">服務流程</a>
       <a href="#about">品牌故事</a>
@@ -299,6 +326,10 @@
       <a href="#contact">聯絡我們</a>
     </nav>
     <a href="#contact" class="hotline-btn"><span class="dot"></span>24小時諮詢專線</a>
+    <button type="button" class="nav-toggle" aria-controls="primaryNav" aria-expanded="false" aria-label="開啟選單">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
@@ -493,6 +524,27 @@
   const navEl = document.getElementById('siteNav');
   window.addEventListener('scroll', () => {
     navEl.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // 手機版選單：開關、點選連結後收合、Esc 關閉
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('primaryNav');
+  function setMenu(open) {
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+    navLinks.classList.toggle('open', open);
+  }
+  navToggle.addEventListener('click', () => {
+    setMenu(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  navLinks.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      navToggle.focus();
+    }
   });
 
   if ('IntersectionObserver' in window) {
