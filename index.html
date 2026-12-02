@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>薪傳生命有限公司｜薪火相傳，溫柔陪伴生命的每一段旅程</title>
+<script>
+  // 支援 IntersectionObserver 時才啟用淡入效果，避免內容在舊瀏覽器或無 JS 時被永久隱藏
+  if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +28,10 @@
 
   *{box-sizing:border-box; margin:0; padding:0;}
 
-  html{scroll-behavior:smooth;}
+  /* 平滑捲動只在使用者未要求減少動態時啟用 */
+  @media (prefers-reduced-motion:no-preference){
+    html{scroll-behavior:smooth;}
+  }
 
   body{
     background:var(--mist);
@@ -156,8 +163,12 @@
   .section-head .eyebrow{margin-bottom:16px; display:block;}
   .section-head h2{font-size:clamp(26px,3.2vw,36px); line-height:1.5;}
 
-  .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
-  .reveal.in{opacity:1; transform:none;}
+  /* 淡入效果採漸進增強：只有在 JS 可用、支援 IntersectionObserver
+     且使用者未要求減少動態時才先隱藏，否則內容一律直接顯示 */
+  @media (prefers-reduced-motion:no-preference){
+    .js-reveal .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+    .js-reveal .reveal.in{opacity:1; transform:none;}
+  }
 
   /* ---------- ABOUT ---------- */
   .about{background:var(--mist-deep);}
@@ -482,11 +493,19 @@
     navEl.classList.toggle('scrolled', window.scrollY > 20);
   });
 
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
+  if ('IntersectionObserver' in window) {
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          // 顯示後即停止觀察，減少不必要的回呼
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  }
 </script>
 
 </body>
