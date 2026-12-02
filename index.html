@@ -4,12 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>薪傳生命有限公司｜薪火相傳，溫柔陪伴生命的每一段旅程</title>
+<meta name="description" content="薪傳生命有限公司提供治喪禮儀規劃、生前契約、塔位與墓園規劃及客製追思服務，24 小時專線全年無休，以尊重與溫度陪伴每個家庭好好說再見。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="薪傳生命有限公司">
+<meta property="og:title" content="薪傳生命有限公司｜薪火相傳，溫柔陪伴生命的每一段旅程">
+<meta property="og:description" content="治喪禮儀規劃、生前契約、塔位與墓園規劃、客製追思服務。24 小時專線，全年無休。">
+<meta name="theme-color" content="#FAF8F1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Ccircle cx='20' cy='20' r='18' stroke='%238FA083' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='12' stroke='%23C29A5B' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%233B4A38'/%3E%3C/svg%3E">
 <script>
   // 支援 IntersectionObserver 時才啟用淡入效果，避免內容在舊瀏覽器或無 JS 時被永久隱藏
   document.documentElement.classList.add('js');
   if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 字型檔實際由 fonts.gstatic.com 提供，且以 CORS 取得，須加 crossorigin 才能重用連線 -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -539,9 +549,10 @@
 
 <script>
   const navEl = document.getElementById('siteNav');
-  window.addEventListener('scroll', () => {
-    navEl.classList.toggle('scrolled', window.scrollY > 20);
-  });
+  const updateNav = () => navEl.classList.toggle('scrolled', window.scrollY > 20);
+  // passive：不阻擋捲動；載入時先執行一次，處理從錨點或重新整理時已在頁面中段的情況
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
 
   // 手機版選單：開關、點選連結後收合、Esc 關閉
   const navToggle = document.querySelector('.nav-toggle');
