@@ -4,7 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>薪傳生命有限公司｜薪火相傳，溫柔陪伴生命的每一段旅程</title>
+<meta name="description" content="薪傳生命有限公司提供治喪禮儀規劃、生前契約、塔位與墓園規劃及客製追思服務，24 小時專線全年無休，以尊重與溫度陪伴每個家庭好好說再見。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="薪傳生命有限公司">
+<meta property="og:title" content="薪傳生命有限公司｜薪火相傳，溫柔陪伴生命的每一段旅程">
+<meta property="og:description" content="治喪禮儀規劃、生前契約、塔位與墓園規劃、客製追思服務。24 小時專線，全年無休。">
+<meta name="theme-color" content="#FAF8F1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Ccircle cx='20' cy='20' r='18' stroke='%238FA083' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='12' stroke='%23C29A5B' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%233B4A38'/%3E%3C/svg%3E">
+<script>
+  // js：供手機選單等需要 JS 的樣式判斷；js-reveal：支援 IntersectionObserver 時才啟用淡入，
+  // 避免內容在舊瀏覽器或無 JS 時被永久隱藏
+  document.documentElement.classList.add('js');
+  if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- 字型檔實際由 fonts.gstatic.com 提供，且以 CORS 取得，須加 crossorigin 才能重用連線 -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -18,13 +34,21 @@
     --ink:#2E2B24;
     --ink-soft:#5B5648;
     --line:rgba(59,74,56,0.16);
+    /* 文字專用色：在原品牌色上微調，使小字達 WCAG AA 對比度（裝飾線條仍用原色） */
+    --sage-ink:#5E6E58;       /* 淺底小字，原 --sage 僅 2.4～2.6:1 */
+    --dawn-ink:#856C44;       /* 淺底小字，原 --dawn 僅 2.45:1 */
+    --dawn-accent:#AA8852;    /* 淺底大標題強調字（大字需 3:1） */
+    --dawn-on-forest:#CFB17F; /* 深綠底小字，原 --dawn 僅 3.63:1 */
     --serif:'Noto Serif TC', serif;
     --sans:'Noto Sans TC', sans-serif;
   }
 
   *{box-sizing:border-box; margin:0; padding:0;}
 
-  html{scroll-behavior:smooth;}
+  /* 平滑捲動只在使用者未要求減少動態時啟用 */
+  @media (prefers-reduced-motion:no-preference){
+    html{scroll-behavior:smooth;}
+  }
 
   body{
     background:var(--mist);
@@ -50,7 +74,7 @@
     font-family:var(--sans);
     font-size:12.5px;
     letter-spacing:0.32em;
-    color:var(--sage);
+    color:var(--sage-ink);
     font-weight:600;
     text-transform:uppercase;
   }
@@ -97,7 +121,15 @@
     width:7px; height:7px; border-radius:50%; background:#9FD98C; flex-shrink:0;
     box-shadow:0 0 0 3px rgba(159,217,140,0.25);
   }
-  .nav-toggle{display:none;}
+  .nav-toggle{
+    display:none; align-items:center; justify-content:center;
+    width:44px; height:44px; flex-shrink:0; border:1px solid var(--line); border-radius:12px;
+    background:transparent; color:var(--forest); cursor:pointer;
+  }
+  .nav-toggle svg{width:22px; height:22px;}
+  .nav-toggle .icon-close{display:none;}
+  .nav-toggle[aria-expanded="true"] .icon-open{display:none;}
+  .nav-toggle[aria-expanded="true"] .icon-close{display:block;}
 
   /* ---------- HERO ---------- */
   .hero{
@@ -113,7 +145,7 @@
   .hero h1{
     font-size:clamp(34px, 5vw, 54px); line-height:1.35; margin-bottom:26px;
   }
-  .hero h1 .accent{color:var(--dawn); font-style:normal;}
+  .hero h1 .accent{color:var(--dawn-accent); font-style:normal;}
   .hero p.lede{
     font-size:16.5px; color:var(--ink-soft); max-width:520px; margin-bottom:40px;
   }
@@ -156,8 +188,12 @@
   .section-head .eyebrow{margin-bottom:16px; display:block;}
   .section-head h2{font-size:clamp(26px,3.2vw,36px); line-height:1.5;}
 
-  .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
-  .reveal.in{opacity:1; transform:none;}
+  /* 淡入效果採漸進增強：只有在 JS 可用、支援 IntersectionObserver
+     且使用者未要求減少動態時才先隱藏，否則內容一律直接顯示 */
+  @media (prefers-reduced-motion:no-preference){
+    .js-reveal .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+    .js-reveal .reveal.in{opacity:1; transform:none;}
+  }
 
   /* ---------- ABOUT ---------- */
   .about{background:var(--mist-deep);}
@@ -185,7 +221,7 @@
 
   /* ---------- PROCESS (growth ring timeline) ---------- */
   .process{background:var(--forest); color:var(--mist);}
-  .process .eyebrow{color:var(--dawn);}
+  .process .eyebrow{color:var(--dawn-on-forest);}
   .process h2{color:var(--mist);}
   .process .section-head p{color:rgba(250,248,241,0.7); margin-top:14px; font-size:15px;}
   .timeline{position:relative; margin-top:20px;}
@@ -198,7 +234,7 @@
   }
   .step{display:flex; flex-direction:column; gap:20px;}
   .step .ring-node{width:52px; height:52px; position:relative; z-index:2;}
-  .step h4{font-family:var(--serif); font-size:16px; font-weight:600; color:var(--mist);}
+  .step h3{font-family:var(--serif); font-size:16px; font-weight:600; color:var(--mist); letter-spacing:normal;}
   .step p{font-size:13px; color:rgba(250,248,241,0.65); line-height:1.65;}
 
   /* ---------- TRUST ---------- */
@@ -209,8 +245,8 @@
     border-bottom:1px solid var(--line);
   }
   .trust-item:first-child{padding-top:0;}
-  .trust-item .num{font-family:var(--serif); font-size:15px; color:var(--dawn); font-weight:600; padding-top:2px;}
-  .trust-item h4{font-size:16px; margin-bottom:6px; color:var(--forest); font-family:var(--serif); font-weight:600;}
+  .trust-item .num{font-family:var(--serif); font-size:15px; color:var(--dawn-ink); font-weight:600; padding-top:2px;}
+  .trust-item h3{font-size:16px; margin-bottom:6px; color:var(--forest); font-family:var(--serif); font-weight:600; letter-spacing:normal;}
   .trust-item p{font-size:14px; color:var(--ink-soft);}
 
   .testimonial{
@@ -235,7 +271,9 @@
     display:inline-flex; flex-direction:column; align-items:center; gap:6px;
     background:var(--forest); color:var(--mist); padding:26px 52px; border-radius:24px;
     box-shadow:0 20px 40px -16px rgba(59,74,56,0.55);
+    transition:transform .3s ease, box-shadow .3s ease;
   }
+  .big-hotline:hover{transform:translateY(-2px); box-shadow:0 24px 44px -16px rgba(59,74,56,0.65);}
   .big-hotline .label{font-size:12.5px; letter-spacing:0.18em; opacity:0.75;}
   .big-hotline .number{font-family:var(--serif); font-size:28px; font-weight:600;}
 
@@ -250,6 +288,9 @@
 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:960px){
+    .nav-inner{padding:18px 24px;}
+    .nav-links{gap:18px;}
+    .nav-links a{white-space:nowrap;}
     .about-grid{grid-template-columns:1fr; gap:56px;}
     .services-grid{grid-template-columns:repeat(2,1fr);}
     .timeline-steps{grid-template-columns:repeat(2,1fr); row-gap:36px;}
@@ -258,7 +299,22 @@
     .ring-deco.r1{width:440px; opacity:0.6;}
   }
   @media (max-width:680px){
-    .nav-links{display:none;}
+    .nav-inner{padding:12px 20px; gap:10px; flex-wrap:wrap;}
+    .hotline-btn{padding:9px 14px; font-size:12.5px; margin-left:auto;}
+    /* 無 JS 時：連結改為頁首下方換行排列，仍可瀏覽 */
+    .nav-links{order:3; width:100%; flex-wrap:wrap; gap:6px 20px;}
+    /* 有 JS 時：收合成下拉選單，由按鈕控制 */
+    .js .nav-toggle{display:inline-flex;}
+    .js .nav-links{
+      display:none; position:absolute; top:100%; left:0; right:0; order:0;
+      flex-direction:column; align-items:stretch; gap:0;
+      background:var(--mist); border-bottom:1px solid var(--line);
+      padding:4px 20px 12px; box-shadow:0 16px 24px -20px rgba(59,74,56,0.5);
+    }
+    .js .nav-links.open{display:flex;}
+    .js .nav-links a{padding:12px 0; font-size:16px; border-bottom:1px solid var(--line);}
+    .js .nav-links a:last-child{border-bottom:0;}
+    .js .nav-links a::after{display:none;}
     .wrap{padding:0 22px;}
     section{padding:80px 0;}
     .services-grid{grid-template-columns:1fr;}
@@ -268,17 +324,27 @@
   }
 
   :focus-visible{outline:2px solid var(--dawn); outline-offset:3px;}
+
+  /* 跳到主要內容：平時移出畫面，鍵盤聚焦時顯示 */
+  .skip-link{
+    position:absolute; left:16px; top:-100px; z-index:100;
+    background:var(--forest); color:var(--mist); padding:10px 18px; border-radius:10px; font-size:14px;
+  }
+  .skip-link:focus{top:12px;}
+  main:focus{outline:none;}
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main">跳到主要內容</a>
+
 <header class="nav" id="siteNav">
   <div class="nav-inner">
     <div class="logo">
-      <svg class="ring" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#8FA083" stroke-width="1.4"/><circle cx="20" cy="20" r="12" stroke="#C29A5B" stroke-width="1.4"/><circle cx="20" cy="20" r="5" fill="#3B4A38"/></svg>
+      <svg aria-hidden="true" focusable="false" class="ring" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#8FA083" stroke-width="1.4"/><circle cx="20" cy="20" r="12" stroke="#C29A5B" stroke-width="1.4"/><circle cx="20" cy="20" r="5" fill="#3B4A38"/></svg>
       薪傳生命
     </div>
-    <nav class="nav-links">
+    <nav class="nav-links" id="primaryNav" aria-label="主選單">
       <a href="#services">服務項目</a>
       <a href="#process">服務流程</a>
       <a href="#about">品牌故事</a>
@@ -286,18 +352,23 @@
       <a href="#contact">聯絡我們</a>
     </nav>
     <a href="#contact" class="hotline-btn"><span class="dot"></span>24小時諮詢專線</a>
+    <button type="button" class="nav-toggle" aria-controls="primaryNav" aria-expanded="false" aria-label="開啟選單">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
+<main id="main" tabindex="-1">
 <section class="hero">
   <div class="hero-bg">
-    <svg class="ring-deco r1" viewBox="0 0 640 640" fill="none">
+    <svg aria-hidden="true" focusable="false" class="ring-deco r1" viewBox="0 0 640 640" fill="none">
       <circle class="pulse" cx="320" cy="320" r="300" stroke="#8FA083" stroke-width="1"/>
       <circle class="pulse2" cx="320" cy="320" r="230" stroke="#C29A5B" stroke-width="1"/>
       <circle cx="320" cy="320" r="160" stroke="#8FA083" stroke-width="1" opacity="0.6"/>
       <circle cx="320" cy="320" r="90" stroke="#3B4A38" stroke-width="1" opacity="0.4"/>
     </svg>
-    <svg class="ring-deco r2" viewBox="0 0 280 280" fill="none">
+    <svg aria-hidden="true" focusable="false" class="ring-deco r2" viewBox="0 0 280 280" fill="none">
       <circle class="pulse2" cx="140" cy="140" r="120" stroke="#8FA083" stroke-width="1"/>
       <circle cx="140" cy="140" r="70" stroke="#C29A5B" stroke-width="1"/>
     </svg>
@@ -306,7 +377,7 @@
     <div class="hero-inner">
       <span class="eyebrow">TAIWAN · 生命禮儀</span>
       <h1>薪火相傳，<br>溫柔陪伴生命的<span class="accent">每一段旅程</span></h1>
-      <p class="lede">薪傳生命,以自然為名,用尊重與溫度陪伴每個家庭走過告別,也將愛與記憶,妥善交付給下一段時光。</p>
+      <p class="lede">薪傳生命，以自然為名，用尊重與溫度陪伴每個家庭走過告別，也將愛與記憶，妥善交付給下一段時光。</p>
       <div class="hero-ctas">
         <a href="#contact" class="btn btn-primary">立即諮詢</a>
         <a href="#services" class="btn btn-outline">了解生前契約</a>
@@ -325,12 +396,12 @@
     <div class="about-text reveal">
       <span class="eyebrow">品牌故事</span>
       <h2 style="margin:16px 0 28px; font-size:clamp(24px,3vw,32px);">薪傳，是接續，也是傳承</h2>
-      <span class="quote-mark">“</span>
-      <p>「薪」是柴薪,「傳」是延續——薪盡火傳,是我們對生命最深的理解。每一次告別,都不是終點,而是把愛與記憶,溫柔地交付給下一段時光。</p>
-      <p>薪傳生命團隊由專業禮儀師組成,秉持在地深耕的服務精神,以自然、真誠的態度,陪伴每個家庭用最貼近心意的方式,好好說再見。</p>
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <p>「薪」是柴薪，「傳」是延續——薪盡火傳，是我們對生命最深的理解。每一次告別，都不是終點，而是把愛與記憶，溫柔地交付給下一段時光。</p>
+      <p>薪傳生命團隊由專業禮儀師組成，秉持在地深耕的服務精神，以自然、真誠的態度，陪伴每個家庭用最貼近心意的方式，好好說再見。</p>
     </div>
     <div class="about-visual reveal">
-      <svg viewBox="0 0 400 400" width="100%" style="max-width:380px;">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 400 400" width="100%" style="max-width:380px;">
         <circle cx="200" cy="200" r="180" stroke="#B9C6AE" stroke-width="1" fill="none"/>
         <circle cx="200" cy="200" r="180" stroke="#B9C6AE" stroke-width="1" fill="none" stroke-dasharray="2 10"/>
         <circle cx="200" cy="200" r="146" stroke="#8FA083" stroke-width="1" fill="none"/>
@@ -352,24 +423,24 @@
     </div>
     <div class="services-grid reveal">
       <div class="service-card">
-        <svg class="icon-wrap" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" stroke="#8FA083" stroke-width="1.3"/><path d="M26 14v16M18 26h16" stroke="#3B4A38" stroke-width="1.3"/></svg>
+        <svg aria-hidden="true" focusable="false" class="icon-wrap" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" stroke="#8FA083" stroke-width="1.3"/><path d="M26 14v16M18 26h16" stroke="#3B4A38" stroke-width="1.3"/></svg>
         <h3>治喪禮儀規劃</h3>
-        <p>從往生通報到告別式,全程專人協調,依習俗與信仰量身安排每一個細節。</p>
+        <p>從往生通報到告別式，全程專人協調，依習俗與信仰量身安排每一個細節。</p>
       </div>
       <div class="service-card">
-        <svg class="icon-wrap" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" stroke="#C29A5B" stroke-width="1.3"/><path d="M17 30l7-14 7 14M20 26h12" stroke="#3B4A38" stroke-width="1.3"/></svg>
+        <svg aria-hidden="true" focusable="false" class="icon-wrap" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" stroke="#C29A5B" stroke-width="1.3"/><path d="M17 30l7-14 7 14M20 26h12" stroke="#3B4A38" stroke-width="1.3"/></svg>
         <h3>生前契約</h3>
-        <p>及早規劃,減輕家人負擔,方案透明公開,一切依個人意願安排。</p>
+        <p>及早規劃，減輕家人負擔，方案透明公開，一切依個人意願安排。</p>
       </div>
       <div class="service-card">
-        <svg class="icon-wrap" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" stroke="#8FA083" stroke-width="1.3"/><path d="M14 32l12-16 12 16H14z" stroke="#3B4A38" stroke-width="1.3" fill="none"/></svg>
+        <svg aria-hidden="true" focusable="false" class="icon-wrap" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" stroke="#8FA083" stroke-width="1.3"/><path d="M14 32l12-16 12 16H14z" stroke="#3B4A38" stroke-width="1.3" fill="none"/></svg>
         <h3>塔位 / 墓園規劃</h3>
-        <p>實地陪同看塔看地,依方位與預算,給予專業且中立的建議。</p>
+        <p>實地陪同看塔看地，依方位與預算，給予專業且中立的建議。</p>
       </div>
       <div class="service-card">
-        <svg class="icon-wrap" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" stroke="#C29A5B" stroke-width="1.3"/><path d="M18 20c4-6 12-6 16 0-4 3-4 9 0 12-4 6-12 6-16 0 4-3 4-9 0-12z" stroke="#3B4A38" stroke-width="1.2" fill="none"/></svg>
+        <svg aria-hidden="true" focusable="false" class="icon-wrap" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" stroke="#C29A5B" stroke-width="1.3"/><path d="M18 20c4-6 12-6 16 0-4 3-4 9 0 12-4 6-12 6-16 0 4-3 4-9 0-12z" stroke="#3B4A38" stroke-width="1.2" fill="none"/></svg>
         <h3>客製追思服務</h3>
-        <p>生命故事影像製作、追思會佈置設計,留下獨一無二的紀念時刻。</p>
+        <p>生命故事影像製作、追思會佈置設計，留下獨一無二的紀念時刻。</p>
       </div>
     </div>
   </div>
@@ -380,35 +451,35 @@
     <div class="section-head reveal">
       <span class="eyebrow">服務流程</span>
       <h2>五個階段，陪您走完每一步</h2>
-      <p>如同年輪一圈一圈生長,每個階段都清楚說明,讓家屬安心。</p>
+      <p>如同年輪一圈一圈生長，每個階段都清楚說明，讓家屬安心。</p>
     </div>
     <div class="timeline reveal">
       <div class="timeline-line"></div>
       <div class="timeline-steps">
         <div class="step">
-          <svg class="ring-node" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#3B4A38" stroke="#5b6a58"/><circle cx="26" cy="26" r="6" fill="#C29A5B"/></svg>
-          <h4>往生通報</h4>
-          <p>24小時專線接聽,第一時間到府協助安排。</p>
+          <svg aria-hidden="true" focusable="false" class="ring-node" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#3B4A38" stroke="#5b6a58"/><circle cx="26" cy="26" r="6" fill="#C29A5B"/></svg>
+          <h3>往生通報</h3>
+          <p>24小時專線接聽，第一時間到府協助安排。</p>
         </div>
         <div class="step">
-          <svg class="ring-node" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#3B4A38" stroke="#5b6a58"/><circle cx="26" cy="26" r="6" fill="#C29A5B"/></svg>
-          <h4>到府接體</h4>
+          <svg aria-hidden="true" focusable="false" class="ring-node" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#3B4A38" stroke="#5b6a58"/><circle cx="26" cy="26" r="6" fill="#C29A5B"/></svg>
+          <h3>到府接體</h3>
           <p>以尊重的態度妥善接運與安置。</p>
         </div>
         <div class="step">
-          <svg class="ring-node" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#3B4A38" stroke="#5b6a58"/><circle cx="26" cy="26" r="6" fill="#C29A5B"/></svg>
-          <h4>治喪協調</h4>
-          <p>說明禮俗、預算與流程,家屬全程清楚掌握。</p>
+          <svg aria-hidden="true" focusable="false" class="ring-node" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#3B4A38" stroke="#5b6a58"/><circle cx="26" cy="26" r="6" fill="#C29A5B"/></svg>
+          <h3>治喪協調</h3>
+          <p>說明禮俗、預算與流程，家屬全程清楚掌握。</p>
         </div>
         <div class="step">
-          <svg class="ring-node" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#3B4A38" stroke="#5b6a58"/><circle cx="26" cy="26" r="6" fill="#C29A5B"/></svg>
-          <h4>告別式</h4>
-          <p>依信仰與習俗圓滿進行,場地佈置溫馨莊重。</p>
+          <svg aria-hidden="true" focusable="false" class="ring-node" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#3B4A38" stroke="#5b6a58"/><circle cx="26" cy="26" r="6" fill="#C29A5B"/></svg>
+          <h3>告別式</h3>
+          <p>依信仰與習俗圓滿進行，場地佈置溫馨莊重。</p>
         </div>
         <div class="step">
-          <svg class="ring-node" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#3B4A38" stroke="#5b6a58"/><circle cx="26" cy="26" r="6" fill="#9FD98C"/></svg>
-          <h4>後續關懷</h4>
-          <p>對年、法會提醒與定期關懷,持續陪伴家屬。</p>
+          <svg aria-hidden="true" focusable="false" class="ring-node" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#3B4A38" stroke="#5b6a58"/><circle cx="26" cy="26" r="6" fill="#9FD98C"/></svg>
+          <h3>後續關懷</h3>
+          <p>對年、法會提醒與定期關懷，持續陪伴家屬。</p>
         </div>
       </div>
     </div>
@@ -423,26 +494,26 @@
       <div class="trust-list">
         <div class="trust-item">
           <div class="num">01</div>
-          <div><h4>合格禮儀師團隊</h4><p>全員取得禮儀師證照,定期接受在職訓練。</p></div>
+          <div><h3>合格禮儀師團隊</h3><p>全員取得禮儀師證照，定期接受在職訓練。</p></div>
         </div>
         <div class="trust-item">
           <div class="num">02</div>
-          <div><h4>費用公開透明</h4><p>方案內容清楚列示,無隱藏收費,簽約前充分說明。</p></div>
+          <div><h3>費用公開透明</h3><p>方案內容清楚列示，無隱藏收費，簽約前充分說明。</p></div>
         </div>
         <div class="trust-item">
           <div class="num">03</div>
-          <div><h4>在地深耕服務</h4><p>熟悉各地禮俗差異,提供貼近地方習慣的安排。</p></div>
+          <div><h3>在地深耕服務</h3><p>熟悉各地禮俗差異，提供貼近地方習慣的安排。</p></div>
         </div>
         <div class="trust-item">
           <div class="num">04</div>
-          <div><h4>全年無休陪伴</h4><p>24小時專線與到府服務,任何時刻都能安心聯繫。</p></div>
+          <div><h3>全年無休陪伴</h3><p>24小時專線與到府服務，任何時刻都能安心聯繫。</p></div>
         </div>
       </div>
     </div>
     <div class="testimonial reveal">
-      <span class="quote-mark">“</span>
-      <p class="qtext">在最脆弱的時刻,薪傳生命的禮儀師讓我們感受到被好好接住,每一個決定都不慌張。</p>
-      <div class="who">— 陳小姐（化名）,委託家屬</div>
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <p class="qtext">在最脆弱的時刻，薪傳生命的禮儀師讓我們感受到被好好接住，每一個決定都不慌張。</p>
+      <div class="who">— 陳小姐（化名），委託家屬</div>
     </div>
   </div>
 </section>
@@ -451,21 +522,22 @@
   <div class="wrap contact-inner">
     <span class="eyebrow">聯絡我們</span>
     <h2 style="margin-top:16px;">我們在您需要的時候，都在</h2>
-    <p class="lede">無論是緊急協助或事先規劃,歡迎隨時與我們聯繫,我們會用最溫柔的方式回應您。</p>
+    <p class="lede">無論是緊急協助或事先規劃，歡迎隨時與我們聯繫，我們會用最溫柔的方式回應您。</p>
     <div class="contact-actions">
-      <div class="big-hotline">
-        <span class="label">24小時諮詢專線</span>
+      <a href="tel:0800266888" class="big-hotline">
+        <span class="label">24小時諮詢專線（點擊撥號）</span>
         <span class="number">0800-266-888</span>
-      </div>
+      </a>
       <a href="#" class="btn btn-outline" style="align-self:center;">加入 LINE 官方帳號</a>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap footer-inner">
     <div class="logo">
-      <svg class="ring" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#8FA083" stroke-width="1.4"/><circle cx="20" cy="20" r="12" stroke="#C29A5B" stroke-width="1.4"/><circle cx="20" cy="20" r="5" fill="#3B4A38"/></svg>
+      <svg aria-hidden="true" focusable="false" class="ring" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#8FA083" stroke-width="1.4"/><circle cx="20" cy="20" r="12" stroke="#C29A5B" stroke-width="1.4"/><circle cx="20" cy="20" r="5" fill="#3B4A38"/></svg>
       薪傳生命有限公司
     </div>
     <div class="footer-meta">
@@ -478,15 +550,45 @@
 
 <script>
   const navEl = document.getElementById('siteNav');
-  window.addEventListener('scroll', () => {
-    navEl.classList.toggle('scrolled', window.scrollY > 20);
+  const updateNav = () => navEl.classList.toggle('scrolled', window.scrollY > 20);
+  // passive：不阻擋捲動；載入時先執行一次，處理從錨點或重新整理時已在頁面中段的情況
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // 手機版選單：開關、點選連結後收合、Esc 關閉
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('primaryNav');
+  function setMenu(open) {
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+    navLinks.classList.toggle('open', open);
+  }
+  navToggle.addEventListener('click', () => {
+    setMenu(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  navLinks.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      navToggle.focus();
+    }
   });
 
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
+  if ('IntersectionObserver' in window) {
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          // 顯示後即停止觀察，減少不必要的回呼
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  }
 </script>
 
 </body>
